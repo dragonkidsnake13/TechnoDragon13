@@ -1,64 +1,195 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>LXEDITS13</title>
         <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
             html {
                 scroll-behavior: smooth;
-                }
+            }
 
             body {
                 font-family: sans-serif;
                 color: white;
-                background: linear-gradient(326deg,rgba(76, 104, 245, 1) 0%, rgba(61, 117, 196, 1) 100%);
-                }
+                background: linear-gradient(326deg, rgba(76, 104, 245, 1) 0%, rgba(61, 117, 196, 1) 100%);
+                min-height: 100vh;
+                line-height: 1.6;
+            }
 
             header {
-                margin: 10px;
+                margin: 15px auto;
+                max-width: 1200px;
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                background: radial-gradient(circle,rgba(238, 174, 202, 1) 0%, rgba(148, 187, 233, 1) 100%);
-                border-radius: 10px;
-                padding: 20px;
-                }
+                flex-wrap: wrap;
+                gap: 15px;
+                background: radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(148, 187, 233, 1) 100%);
+                border-radius: 12px;
+                padding: 18px 25px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            }
+
+            header h1 {
+                font-size: 1.8rem;
+                letter-spacing: 1px;
+            }
 
             nav {
                 display: flex;
-                gap: 20px;
-                }
+                flex-wrap: wrap;
+                gap: 12px;
+            }
 
             nav a {
                 color: white;
                 text-decoration: none;
                 border: 2px solid white;
-                padding: 5px;
-                border-radius: 5px;
-                }
+                padding: 6px 14px;
+                border-radius: 6px;
+                font-weight: bold;
+                transition: background 0.25s, color 0.25s, transform 0.2s;
+            }
 
+            nav a:hover {
+                background: white;
+                color: #4c68f5;
+                transform: translateY(-2px);
+            }
+
+            section {
+                padding: 60px 20px;
+                max-width: 1250px;
+                margin: 0 auto;
+            }
+
+            /* Hero Section */
             .mainhead1 {
                 display: flex;
                 justify-content: center;
-                height: 550px;
-                max-height: 600px;
                 align-items: center;
-                }
+                min-height: 55vh;
+                text-align: center;
+            }
 
-            .head1 {
-                font-size: 35px;
-                }
+            .head1 h2 {
+                font-size: clamp(2rem, 5vw, 3.5rem);
+                text-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            }
+
+            /* Edits Grid */
+            .section-title {
+                text-align: center;
+                font-size: 2rem;
+                margin-bottom: 30px;
+            }
 
             .mainhead2 {
                 display: flex;
                 justify-content: center;
                 align-items: center;
-                }
+                flex-wrap: wrap;
+                gap: 24px;
+            }
 
             iframe {
-                height: 550px;
+                width: 270px;
+                max-width: 100%;
                 aspect-ratio: 9 / 16;
-                border-radius: 10px;
+                border: none;
+                border-radius: 14px;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+                transition: transform 0.3s ease;
+            }
+
+            iframe:hover {
+                transform: translateY(-6px);
+            }
+
+            /* About Card */
+            .mainhead3 {
+                display: flex;
+                justify-content: center;
+            }
+
+            .head3 {
+                max-width: 850px;
+                background: rgba(255, 255, 255, 0.12);
+                backdrop-filter: blur(8px);
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                border-radius: 16px;
+                padding: 35px;
+                font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+            }
+
+            /* Contact Card */
+            .mainhead4 {
+                display: flex;
+                justify-content: center;
+                text-align: center;
+                padding-bottom: 40px;
+            }
+
+            .head4 {
+                background: rgba(255, 255, 255, 0.12);
+                backdrop-filter: blur(8px);
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                border-radius: 16px;
+                padding: 35px 45px;
+                max-width: 100%;
+            }
+
+            .head4 h3 {
+                font-size: 1.3rem;
+                margin-bottom: 15px;
+                font-weight: normal;
+            }
+
+            .email-link {
+                display: inline-block;
+                color: #4c68f5;
+                background: white;
+                padding: 12px 24px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-weight: bold;
+                font-size: clamp(1rem, 2.5vw, 1.3rem);
+                word-break: break-all;
+                transition: transform 0.2s, box-shadow 0.2s;
+            }
+
+            .email-link:hover {
+                transform: scale(1.04);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            }
+
+            /* Mobile Adjustments */
+            @media (max-width: 650px) {
+                header {
+                    margin: 10px;
+                    justify-content: center;
+                    text-align: center;
                 }
+
+                nav {
+                    justify-content: center;
+                }
+
+                iframe {
+                    width: 315px;
+                }
+
+                .head3, .head4 {
+                    padding: 25px 20px;
+                }
+            }
         </style>
     </head>
 
@@ -77,14 +208,36 @@
             <div class="mainhead1">
                 <div class="head1">
                     <h2>Editing Software does not matter for me!</h2>
-                    </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
         <section id="edits">
+            <h2 class="section-title">Featured Edits</h2>
             <div class="mainhead2">
-                <iframe src="https://www.youtube.com/embed/dgFf1RVb1Jg"></iframe>
+                <iframe src="https://www.youtube.com/embed/dgFf1RVb1Jg" title="LXEDITS13 Edit 1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/tyQUmiQqKv8" title="LXEDITS13 Edit 2" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/KTd2D9dBNfw" title="LXEDITS13 Edit 3" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/ZJGcEje7-88" title="LXEDITS13 Edit 4" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <div class="mainhead3">
+                <div class="head3">
+                    <p>I am a 14 year old editor. I am not a big studio or company. I edit everything by myself. In 2025, April 5, I started my channel. It was not an editing channel. It was a tech channel. I constantly uploaded videos, but I never got lot of views or a decent amount of engagement. Then one day I decided to switch to an editing channel and I did it. Well my first edit itself got a lot of views and I was so happy with it. I never gave up. I still edit. Everyday my editing skills increase. I learn from my mistakes and I get lot of experience too. Thanks for reading. I hope you guys will support my channel.</p>
                 </div>
-            </section>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="mainhead4">
+                <div class="head4">
+                    <h3>Email me if you want custom edits</h3>
+                    <a class="email-link" href="mailto:dragondkidsnake13@gmail.com">dragondkidsnake13@gmail.com</a>
+                </div>
+            </div>
+        </section>
     </body>
 </html>
